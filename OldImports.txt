@@ -1,0 +1,421 @@
+            //INITIALIZATION CODE: DO NOT RUN AS IT WILL DELETE EXISTING TABLES
+                
+            // BufferedReader reader = new BufferedReader(new FileReader("init.sql"))) {
+
+            // // Read the init.sql file
+            // StringBuilder sqlFile = new StringBuilder();
+            // String line;
+            // while ((line = reader.readLine()) != null) {
+            //     sqlFile.append(line).append("\n");
+            // }
+
+            // // Split the SQL commands by semicolon
+            // String[] sqlCommands = sqlFile.toString().split(";");
+
+            // // Execute each SQL command
+            // for (String command : sqlCommands) {
+            //     if (!command.trim().isEmpty()) { // Skip empty commands
+            //         System.out.println("Executing: " + command);
+            //         try {
+            //             statement.execute(command);
+            //         } catch (SQLException e) {
+            //             System.out.println("Error executing command: " + e.getMessage());
+            //         }
+            //     }
+            // }
+
+            //ENTERING TEAM INFO
+
+            //String[] tokeStrings;
+        //     String fileName = "data/team_info.csv";
+        //     BufferedReader reader = new BufferedReader( new FileReader( fileName));
+        //     String line = reader.readLine();
+        //     //tokeStrings = firstLine.split(",");
+        //     while ((line = reader.readLine()) != null) { // Read each subsequent line
+        //         line = line.replaceAll("\"", ""); // Remove all quotes from the line
+        //         System.out.println(line);
+        //         String[] currData = line.split(",");
+
+        //         // Ensure the line has enough data before proceeding
+        //         if (currData.length >= 5) {
+        //             String sqlQuery = String.format(
+        //                 "INSERT INTO team (teamID, franchiseID, shortName, teamName, abbreviation) VALUES (%d, %d, '%s', '%s', '%s');",
+        //                 Integer.parseInt(currData[0]),
+        //                 Integer.parseInt(currData[1]),
+        //                 currData[2],
+        //                 currData[3],
+        //                 currData[4]
+        //             );
+
+        //             try {
+        //                 statement.executeUpdate(sqlQuery); // Use executeUpdate for INSERT statements
+        //             } catch (SQLException e) {
+        //                 System.out.println("Error executing query: " + e.getMessage());
+        //             }
+        //         } else {
+        //             System.out.println("Skipping line due to insufficient data: " + line);
+        //         }
+        //     }
+
+        //     reader.close();
+
+        // } catch (SQLException e) {
+        //     e.printStackTrace();
+        // } catch (IOException e) {
+        //     System.out.println("Error reading init.sql file: " + e.getMessage());
+        // }
+            //ENTERING PLAYER INFO
+
+            // String fileName = "data/player_info.csv";
+            // BufferedReader reader = new BufferedReader( new FileReader( fileName));
+            // String line = reader.readLine();
+
+            // //tokeStrings = firstLine.split(",");
+            // while ((line = reader.readLine()) != null) { // Read each subsequent line
+            //     line = line.replaceAll("\"", ""); // Remove all quotes from the line
+            //     System.out.println(line);
+            //     String[] currData = line.split(",");
+
+            //     // Ensure the array has at least 10 elements by filling missing values with defaults
+            //     String[] fixedData = new String[11]; // Adjust size to match the expected number of fields
+            //     for (int i = 0; i < fixedData.length; i++) {
+            //         if (i < currData.length && currData[i] != null && !currData[i].trim().isEmpty()) {
+            //             fixedData[i] = currData[i];
+            //         } else {
+            //             if (i == 0 || i == 8 || i == 9) { // Numeric fields
+            //                 fixedData[i] = "0";
+            //             } else { // String fields
+            //                 fixedData[i] = "NA";
+            //             }
+            //         }
+            //     }
+
+            //     // Parse the date field
+            //     DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+            //     LocalDateTime birDateTime = LocalDateTime.parse(fixedData[5], formatter);
+
+            //     // Ensure the line has enough data before proceeding
+            //     if (fixedData.length >= 10) {
+            //         String sqlQuery = "INSERT INTO player (playerID, name, nationality, birthCity, primaryPosition, birthDate, birthStateProvince, height, weight, shootsCatchesHand) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+            //         PreparedStatement stmt = connection.prepareStatement(sqlQuery);
+            //         stmt.setInt(1, Integer.parseInt(fixedData[0])); // playerID
+            //         stmt.setString(2, fixedData[1]); // name
+            //         stmt.setString(3, fixedData[2]); // nationality
+            //         stmt.setString(4, fixedData[3]); // birthCity
+            //         stmt.setString(5, fixedData[4]); // primaryPosition
+            //         stmt.setTimestamp(6, Timestamp.valueOf(birDateTime)); // birthDate
+            //         stmt.setString(7, fixedData[6]); // birthStateProvince
+            //         stmt.setDouble(8, Double.parseDouble(fixedData[8])); // height
+            //         stmt.setDouble(9, Double.parseDouble(fixedData[9])); // weight
+            //         stmt.setString(10, fixedData[10]); // shootsCatchesHand
+
+            //         try {
+            //             stmt.executeUpdate(); // Use PreparedStatement to execute the query
+            //         } catch (SQLException e) {
+            //             System.out.println("Error executing query: " + e.getMessage());
+            //         }
+            //     } else {
+            //         System.out.println("Skipping line due to insufficient data: " + line);
+            //     }
+            // }
+
+            //ENTERING GAME INFOR
+
+            // String fileName = "data/game.csv";
+            // BufferedReader reader = new BufferedReader(new FileReader(fileName));
+            // String line = reader.readLine(); // Skip the header line
+
+            // // Adjust the size of the fixedData array to match the new column count
+            // String[] fixedData = new String[15]; // Adjust size to match the expected number of fields
+
+            // while ((line = reader.readLine()) != null) { // Read each subsequent line
+            //     line = line.replaceAll("\"", ""); // Remove all quotes from the line
+            //     System.out.println(line);
+            //     String[] currData = line.split(",");
+
+            //     // Ensure the array has at least 15 elements by filling missing values with defaults
+            //     for (int i = 0; i < fixedData.length; i++) {
+            //         if (i < currData.length && currData[i] != null && !currData[i].trim().isEmpty()) {
+            //             fixedData[i] = currData[i];
+            //         } else {
+            //             if (i == 0 || i == 4 || i == 5 || i == 6 || i == 7) { // Numeric fields
+            //                 fixedData[i] = "0";
+            //             } else { // String fields
+            //                 fixedData[i] = "NA";
+            //             }
+            //         }
+            //     }
+
+            //     // Parse the date and time fields
+            //     String dateTimeString = fixedData[3]; // Example: 2019-10-02T23:00:00Z
+            //     LocalDateTime dateTime = LocalDateTime.parse(dateTimeString, DateTimeFormatter.ISO_DATE_TIME);
+
+            //     // Ensure the line has enough data before proceeding
+            //     if (fixedData.length >= 15) {
+            //         String sqlQuery = "INSERT INTO game (gameID, season, type, date, time, awayTeamID, homeTeamID, awayGoals, homeGoals, outcome, homeRinkSide) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+            //         PreparedStatement stmt = connection.prepareStatement(sqlQuery);
+            //         stmt.setInt(1, Integer.parseInt(fixedData[0])); // gameID
+            //         stmt.setString(2, fixedData[1]); // season
+            //         stmt.setString(3, fixedData[2]); // type
+            //         stmt.setDate(4, java.sql.Date.valueOf(dateTime.toLocalDate())); // date
+            //         stmt.setTime(5, java.sql.Time.valueOf(dateTime.toLocalTime())); // time
+            //         stmt.setInt(6, Integer.parseInt(fixedData[4])); // awayTeamID
+            //         stmt.setInt(7, Integer.parseInt(fixedData[5])); // homeTeamID
+            //         stmt.setInt(8, Integer.parseInt(fixedData[6])); // awayGoals
+            //         stmt.setInt(9, Integer.parseInt(fixedData[7])); // homeGoals
+            //         stmt.setString(10, fixedData[8]); // outcome
+            //         stmt.setString(11, fixedData[9]); // homeRinkSide
+
+            //         try {
+            //             stmt.executeUpdate(); // Use PreparedStatement to execute the query
+            //         } catch (SQLException e) {
+            //             System.out.println("Error executing query: " + e.getMessage());
+            //         }
+            //     } else {
+            //         System.out.println("Skipping line due to insufficient data: " + line);
+            //     }
+            // }
+
+            // reader.close();
+            // String fileName = "data/game_skater_stats.csv";
+            // BufferedReader reader = new BufferedReader(new FileReader(fileName));
+            // String line = reader.readLine(); // Skip the header line
+
+            // // Adjust the size of the fixedData array to match the new column count
+            // String[] fixedData = new String[22]; // Adjust size to match the expected number of fields
+
+            // while ((line = reader.readLine()) != null) { // Read each subsequent line
+            //     line = line.replaceAll("\"", ""); // Remove all quotes from the line
+            //     System.out.println(line);
+            //     String[] currData = line.split(",");
+
+            //     // Ensure the array has at least 15 elements by filling missing values with defaults
+            //     for (int i = 0; i < fixedData.length; i++) {
+            //         if (i < currData.length && currData[i] != null && !currData[i].trim().isEmpty()) {
+            //             fixedData[i] = currData[i];
+            //         } else {
+            //             fixedData[i] = "-1";
+            //         }
+            //     }
+
+
+            //     // Ensure the line has enough data before proceeding
+            //     if (fixedData.length >= 22) {
+            //         String sqlQuery = "INSERT INTO skaterStats (gameID, playerID, teamID, timeOnIce, assists, goals, shots, hits, ppGoals, ppAssists) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+            //         PreparedStatement stmt = connection.prepareStatement(sqlQuery);
+            //         stmt.setInt(1, Integer.parseInt(fixedData[0])); // gameID
+            //         stmt.setInt(2, Integer.parseInt(fixedData[1])); // playerID
+            //         stmt.setInt(3, Integer.parseInt(fixedData[2])); // teamID
+            //         stmt.setInt(4, Integer.parseInt(fixedData[3])); // timeOnIce
+            //         stmt.setInt(5, Integer.parseInt(fixedData[4])); // assists
+            //         stmt.setInt(6, Integer.parseInt(fixedData[5])); // goals
+            //         stmt.setInt(7, Integer.parseInt(fixedData[6])); // shots
+            //         stmt.setInt(8, Integer.parseInt(fixedData[7])); // hits
+            //         stmt.setInt(9, Integer.parseInt(fixedData[8])); // power play Goals
+            //         stmt.setInt(10, Integer.parseInt(fixedData[9])); // powerPlayAssists
+
+            //         try {
+            //             stmt.executeUpdate(); // Use PreparedStatement to execute the query
+            //         } catch (SQLException e) {
+            //             System.out.println("Error executing query: " + e.getMessage());
+            //         }
+            //     } else {
+            //         System.out.println("Skipping line due to insufficient data: " + line);
+            //     }
+            // }
+
+            // reader.close();
+
+            //GOALIE STATS
+
+            // String fileName = "data/game_goalie_stats.csv";
+            // BufferedReader reader = new BufferedReader(new FileReader(fileName));
+            // String line = reader.readLine(); // Skip the header line
+
+            // // Adjust the size of the fixedData array to match the new column count
+            // String[] fixedData = new String[19]; // Adjust size to match the expected number of fields
+
+            // while ((line = reader.readLine()) != null) { // Read each subsequent line
+            //     line = line.replaceAll("\"", ""); // Remove all quotes from the line
+            //     System.out.println(line);
+            //     String[] currData = line.split(",");
+
+            //     // Ensure the array has at least 15 elements by filling missing values with defaults
+            //     for (int i = 0; i < fixedData.length; i++) {
+            //         if (i < currData.length && currData[i] != null && !currData[i].trim().isEmpty()) {
+            //             fixedData[i] = currData[i];
+            //         } else {
+            //             fixedData[i] = "-1";
+            //         }
+            //     }
+
+
+            //     // Ensure the line has enough data before proceeding
+            //     if (fixedData.length >= 19) {
+            //         String sqlQuery = "INSERT INTO goalieStats (gameID, playerID, teamID, timeOnIce, shots, saves, ppSaves, pim ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+            //         PreparedStatement stmt = connection.prepareStatement(sqlQuery);
+            //         stmt.setInt(1, Integer.parseInt(fixedData[0])); // gameID
+            //         stmt.setInt(2, Integer.parseInt(fixedData[1])); // playerID
+            //         stmt.setInt(3, Integer.parseInt(fixedData[2])); // teamID
+            //         stmt.setInt(4, Integer.parseInt(fixedData[3])); // timeOnIce
+            //         stmt.setInt(5, Integer.parseInt(fixedData[7])); // shots
+            //         stmt.setInt(6, Integer.parseInt(fixedData[8])); // saves
+            //         stmt.setInt(7, Integer.parseInt(fixedData[9])); // powerPlay Saves
+            //         stmt.setInt(8, Integer.parseInt(fixedData[6])); // pim
+
+            //         try {
+            //             stmt.executeUpdate(); // Use PreparedStatement to execute the query
+            //         } catch (SQLException e) {
+            //             System.out.println("Error executing query: " + e.getMessage());
+            //         }
+            //     } else {
+            //         System.out.println("Skipping line due to insufficient data: " + line);
+            //     }
+            // }
+
+            // reader.close();
+
+            // Plays
+            // 0 play_id,       playID NUMERIC PRIMARY KEY,
+            // 1 game_id,       gameID NUMERIC,
+            // 2 team_id_for,   teamIDFor NUMERIC,
+            // 3 team_id_against, teamIDAgainst NUMERIC,
+            // 4 event,         event TEXT,
+            // 5 secondaryType, secondary TEXT,
+            // 6 x,             x NUMERIC,
+            // 7 y,             y NUMERIC,
+            // 8 period,        period NUMERIC,
+            // 9 periodType,    periodType TEXT,
+            // 10 -17,          NA TEXT,
+        //     String fileName = "data/game_plays.csv";
+        //     BufferedReader reader = new BufferedReader(new FileReader(fileName));
+        //     String line = reader.readLine(); // Skip the header line
+
+        //     String[] fixedData = new String[18];
+
+        //     while ((line = reader.readLine()) != null) { // Read each subsequent line
+        //         line = line.replaceAll("\"", ""); // Remove all quotes from the line
+                
+        //         System.out.println(line);
+
+        //         String[] currData = line.split(",");
+                
+        //         for (int i = 0; i < fixedData.length; i++) {
+        //             if (i < currData.length && currData[i] != null && !currData[i].trim().isEmpty()) {
+        //                 fixedData[i] = currData[i];
+        //             } else {
+        //                 if (i == 0 || i == 1 || i == 2 || i == 3 || i == 6 || i == 7 || i == 8) { // Numeric fields
+        //                     fixedData[i] = "0";
+        //                 } else { // String fields
+        //                     fixedData[i] = "NA";
+        //                 }
+        //             }
+        //         }
+                
+        //         System.out.println(fixedData[0]);
+
+        //         fixedData[0] = fixedData[0].replaceAll("_", "");
+
+        //         System.out.println(fixedData[0]);
+
+
+        //         // Ensure the line has enough data before proceeding
+        //         if (fixedData.length >= 18) {
+        //             String sqlQuery = "INSERT INTO plays (playID, gameID, teamIDFor, teamIDAgainst, event, secondary, x, y, period, periodType) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+                    
+        //             PreparedStatement stmt = connection.prepareStatement(sqlQuery);
+
+        //             stmt.setLong(1, Long.parseLong(fixedData[0])); // playID
+        //             stmt.setInt(2, Integer.parseInt(fixedData[1])); // gameID
+        //             stmt.setDouble(3, Double.parseDouble(fixedData[2])); // teamIDFor
+        //             stmt.setDouble(4, Double.parseDouble(fixedData[3])); // teamIDAgainst
+
+        //             stmt.setString(5, fixedData[4]); // event
+        //             stmt.setString(6, fixedData[5]); // secondary
+
+        //             stmt.setDouble(7, Double.parseDouble(fixedData[6])); // x (decimal value)
+        //             stmt.setDouble(8, Double.parseDouble(fixedData[7])); // y (decimal value)
+
+        //             stmt.setInt(9, Integer.parseInt(fixedData[8])); // period
+        //             stmt.setString(10, fixedData[9]); // periodType
+                    
+        //             try {
+        //                 stmt.executeUpdate(); // Use PreparedStatement to execute the query
+        //             } catch (SQLException e) {
+        //                 System.out.println("Error executing query: " + e.getMessage());
+        //             }
+        //         } else {
+        //             System.out.println("Skipping line due to insufficient data: " + line);
+        //         }
+        //     }
+
+        //     reader.close();
+
+        // } catch (SQLException e) {
+        //     e.printStackTrace();
+        // } catch (IOException e) {
+        //     System.out.println("Error reading init.sql file: " + e.getMessage());
+        // }
+
+    //     // goals
+    //         String fileName = "data/game_goals.csv";
+    //         BufferedReader reader = new BufferedReader(new FileReader(fileName));
+    //         String line = reader.readLine(); // Skip the header line
+    //         int size = 4;
+    //         String[] fixedData = new String[size];
+
+    //         while ((line = reader.readLine()) != null) { // Read each subsequent line
+    //             line = line.replaceAll("\"", ""); // Remove all quotes from the line
+                
+    //             System.out.println(line);
+
+    //             String[] currData = line.split(",");
+                
+    //             for (int i = 0; i < fixedData.length; i++) {
+    //                 if (i < currData.length && currData[i] != null && !currData[i].trim().isEmpty()) {
+    //                     fixedData[i] = currData[i];
+    //                 } else {
+    //                     if (i == 0) { // Numeric fields
+    //                         fixedData[i] = "0";
+    //                     } else { // String fields
+    //                         fixedData[i] = "NA";
+    //                     }
+    //                 }
+    //             }
+                
+    //             System.out.println(fixedData[0]);
+
+    //             fixedData[0] = fixedData[0].replaceAll("_", "");
+
+    //             System.out.println(fixedData[0]);
+
+    //             // Ensure the line has enough data before proceeding
+    //             if (fixedData.length >= size) {
+    //                 String sqlQuery = "INSERT INTO goals (playID, strength, gameWinningGoal, emptyNet) VALUES (?, ?, ?, ?)";
+                    
+    //                 PreparedStatement stmt = connection.prepareStatement(sqlQuery);
+
+    //                 stmt.setLong(1, Long.parseLong(fixedData[0])); // playID
+    //                 stmt.setString(2, fixedData[1]); // event
+    //                 stmt.setString(3, fixedData[1]); // event
+    //                 stmt.setString(4, fixedData[1]); // event
+                    
+    //                 try {
+    //                     stmt.executeUpdate(); // Use PreparedStatement to execute the query
+    //                 } catch (SQLException e) {
+    //                     System.out.println("Error executing query: " + e.getMessage());
+    //                 }
+    //             } else {
+    //                 System.out.println("Skipping line due to insufficient data: " + line);
+    //             }
+    //         }
+
+    //         reader.close();
+
+    //     } catch (SQLException e) {
+    //         e.printStackTrace();
+    //     } catch (IOException e) {
+    //         System.out.println("Error reading init.sql file: " + e.getMessage());
+    //     }
+
+    // }
